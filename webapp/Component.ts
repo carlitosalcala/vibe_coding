@@ -1,6 +1,8 @@
 import UIComponent from "sap/ui/core/UIComponent";
 import models from "./model/models";
 import Device from "sap/ui/Device";
+import ODataModel from "sap/ui/model/odata/v2/ODataModel";
+import JSONModel from "sap/ui/model/json/JSONModel";
 
 /**
  * @namespace mycompany.massinput
@@ -20,8 +22,40 @@ export default class Component extends UIComponent {
 		// create the device model
 		this.setModel(models.createDeviceModel(), "device");
 
+		// load configuration and initialize OData model
+		this._loadConfiguration();
+
 		// create the views based on the url/hash
 		this.getRouter().initialize();
+	}
+
+	/**
+	 * Load service configuration from JSON file
+	 * @private
+	 */
+	private _loadConfiguration(): void {
+		// Load config synchronously using jQuery/SAPUI5 require
+		sap.ui.require(["jquery.sap.global"], (jQuery: { ajax: (settings: object) => { done: (callback: (data: unknown) => void) => { fail: (callback: (err: unknown) => void) => void } } }) => {
+			jQuery.ajax({
+				url: sap.ui.require.toUrl("mycompany/massinput/config/service.config.json"),
+				dataType: "json",
+				async: false
+			}).done((data: unknown) => {
+				// Create JSON model for configuration
+				const config = data as object;
+				const configModel = new JSONModel(config);
+				this.setModel(configModel, "config");
+
+				// Create OData V2 model using proxied URL
+				const oDataModel = new ODataModel("/OData/", {
+					defaultBindingMode: "TwoWay",
+					useBatch: true
+				});
+				this.setModel(oDataModel);
+			}).fail((error: unknown) => {
+				console.error("Failed to load configuration:", error);
+			});
+		});
 	}
 
 	/**

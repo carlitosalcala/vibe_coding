@@ -1,0 +1,204 @@
+{
+  "serviceUrl": "https://services.odata.org/V2/Northwind/Northwind.svc/",
+  "entitySets": [
+    {
+      "name": "Products",
+      "label": "Products",
+      "columns": [
+        {
+          "name": "ProductID",
+          "label": "Product ID",
+          "type": "Integer",
+          "editable": false,
+          "width": "100px"
+        },
+        {
+          "name": "ProductName",
+          "label": "Product Name",
+          "type": "String",
+          "editable": true,
+          "width": "250px"
+        },
+        {
+          "name": "SupplierID",
+          "label": "Supplier ID",
+          "type": "Integer",
+          "editable": true,
+          "width": "100px"
+        },
+        {
+          "name": "CategoryID",
+          "label": "Category ID",
+          "type": "Integer",
+          "editable": true,
+          "width": "100px"
+        },
+        {
+          "name": "QuantityPerUnit",
+          "label": "Quantity Per Unit",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        },
+        {
+          "name": "UnitPrice",
+          "label": "Unit Price",
+          "type": "Decimal",
+          "editable": true,
+          "width": "120px"
+        },
+        {
+          "name": "UnitsInStock",
+          "label": "Units In Stock",
+          "type": "Integer",
+          "editable": true,
+          "width": "120px"
+        },
+        {
+          "name": "UnitsOnOrder",
+          "label": "Units On Order",
+          "type": "Integer",
+          "editable": true,
+          "width": "120px"
+        },
+        {
+          "name": "ReorderLevel",
+          "label": "Reorder Level",
+          "type": "Integer",
+          "editable": true,
+          "width": "120px"
+        },
+        {
+          "name": "Discontinued",
+          "label": "Discontinued",
+          "type": "Boolean",
+          "editable": true,
+          "width": "100px"
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "label": "Categories",
+      "columns": [
+        {
+          "name": "CategoryID",
+          "label": "Category ID",
+          "type": "Integer",
+          "editable": false,
+          "width": "100px"
+        },
+        {
+          "name": "CategoryName",
+          "label": "Category Name",
+          "type": "String",
+          "editable": true,
+          "width": "200px"
+        },
+        {
+          "name": "Description",
+          "label": "Description",
+          "type": "String",
+          "editable": true,
+          "width": "300px"
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "label": "Suppliers",
+      "columns": [
+        {
+          "name": "SupplierID",
+          "label": "Supplier ID",
+          "type": "Integer",
+          "editable": false,
+          "width": "100px"
+        },
+        {
+          "name": "CompanyName",
+          "label": "Company Name",
+          "type": "String",
+          "editable": true,
+          "width": "200px"
+        },
+        {
+          "name": "ContactName",
+          "label": "Contact Name",
+          "type": "String",
+          "editable": true,
+          "width": "200px"
+        },
+        {
+          "name": "ContactTitle",
+          "label": "Contact Title",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        },
+        {
+          "name": "City",
+          "label": "City",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        },
+        {
+          "name": "Country",
+          "label": "Country",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "label": "Customers",
+      "columns": [
+        {
+          "name": "CustomerID",
+          "label": "Customer ID",
+          "type": "String",
+          "editable": false,
+          "width": "100px"
+        },
+        {
+          "name": "CompanyName",
+          "label": "Company Name",
+          "type": "String",
+          "editable": true,
+          "width": "200px"
+        },
+        {
+          "name": "ContactName",
+          "label": "Contact Name",
+          "type": "String",
+          "editable": true,
+          "width": "200px"
+        },
+        {
+          "name": "ContactTitle",
+          "label": "Contact Title",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        },
+        {
+          "name": "City",
+          "label": "City",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        },
+        {
+          "name": "Country",
+          "label": "Country",
+          "type": "String",
+          "editable": true,
+          "width": "150px"
+        }
+      ]
+    }
+  ]
+}
