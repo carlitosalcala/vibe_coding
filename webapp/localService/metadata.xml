@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+           xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+           xmlns:sap="http://www.sap.com/2020/sapui10/ide/v3"
+           xmlns:edm="http://schemas.microsoft.com/ado/2009/11/edm"
+           xmlns:UI="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+    <edmx:DataServices m:DataServiceVersion="2.0" m:MaxDataServiceVersion="2.0">
+        <Schema Namespace="NorthwindModel" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+            <EntityType Name="Category">
+                <Key><PropertyRef Name="CategoryID"/></Key>
+                <Property Name="CategoryID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="CategoryName" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="Description" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="Supplier">
+                <Key><PropertyRef Name="SupplierID"/></Key>
+                <Property Name="SupplierID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="CompanyName" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="ContactName" Type="Edm.String" MaxLength="30"/>
+                <Property Name="ContactTitle" Type="Edm.String" MaxLength="30"/>
+                <Property Name="City" Type="Edm.String" MaxLength="15"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="15"/>
+            </EntityType>
+            <EntityType Name="Customer">
+                <Key><PropertyRef Name="CustomerID"/></Key>
+                <Property Name="CustomerID" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="CompanyName" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="ContactName" Type="Edm.String" MaxLength="30"/>
+                <Property Name="ContactTitle" Type="Edm.String" MaxLength="30"/>
+                <Property Name="City" Type="Edm.String" MaxLength="15"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="15"/>
+            </EntityType>
+            <EntityType Name="Product">
+                <Key><PropertyRef Name="ProductID"/></Key>
+                <Property Name="ProductID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ProductName" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="SupplierID" Type="Edm.Int32"/>
+                <Property Name="CategoryID" Type="Edm.Int32"/>
+                <Property Name="QuantityPerUnit" Type="Edm.String" MaxLength="20"/>
+                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="19" Scale="4"/>
+                <Property Name="UnitsInStock" Type="Edm.Int16"/>
+                <Property Name="UnitsOnOrder" Type="Edm.Int16"/>
+                <Property Name="ReorderLevel" Type="Edm.Int16"/>
+                <Property Name="Discontinued" Type="Edm.Boolean" Nullable="false"/>
+            </EntityType>
+            <Association Name="FK_Products_Categories">
+                <End Type="NorthwindModel.Category" Role="Categories" Multiplicity="0..1"/>
+                <End Type="NorthwindModel.Product" Role="Products" Multiplicity="*"/>
+                <ReferentialConstraint>
+                    <Principal Role="Categories"><PropertyRef Name="CategoryID"/></Principal>
+                    <Dependent Role="Products"><PropertyRef Name="CategoryID"/></Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="FK_Products_Suppliers">
+                <End Type="NorthwindModel.Supplier" Role="Suppliers" Multiplicity="0..1"/>
+                <End Type="NorthwindModel.Product" Role="Products" Multiplicity="*"/>
+                <ReferentialConstraint>
+                    <Principal Role="Suppliers"><PropertyRef Name="SupplierID"/></Principal>
+                    <Dependent Role="Products"><PropertyRef Name="SupplierID"/></Dependent>
+                </ReferentialConstraint>
+            </Association>
+        </Schema>
+        <Schema Namespace="ODataWeb.Northwind.Model" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+            <EntityContainer Name="NorthwindEntities" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Categories" EntityType="NorthwindModel.Category"/>
+                <EntitySet Name="Suppliers" EntityType="NorthwindModel.Supplier"/>
+                <EntitySet Name="Customers" EntityType="NorthwindModel.Customer"/>
+                <EntitySet Name="Products" EntityType="NorthwindModel.Product"/>
+                <AssociationSet Name="FK_Products_Categories" Association="NorthwindModel.FK_Products_Categories">
+                    <End Role="Categories" EntitySet="Categories"/>
+                    <End Role="Products" EntitySet="Products"/>
+                </AssociationSet>
+                <AssociationSet Name="FK_Products_Suppliers" Association="NorthwindModel.FK_Products_Suppliers">
+                    <End Role="Suppliers" EntitySet="Suppliers"/>
+                    <End Role="Products" EntitySet="Products"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="NorthwindModel.Product/CategoryID">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="CollectionPath" String="Categories"/>
+                        <PropertyValue Property="Label" String="Category"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" String="CategoryID"/>
+                                    <PropertyValue Property="ValueListProperty" String="CategoryID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CategoryName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Product/SupplierID">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="CollectionPath" String="Suppliers"/>
+                        <PropertyValue Property="Label" String="Supplier"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" String="SupplierID"/>
+                                    <PropertyValue Property="ValueListProperty" String="SupplierID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CompanyName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Customer/Country">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="CollectionPath" String="Customers"/>
+                        <PropertyValue Property="Label" String="Country"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" String="Country"/>
+                                    <PropertyValue Property="ValueListProperty" String="Country"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Customer/City">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="CollectionPath" String="Customers"/>
+                        <PropertyValue Property="Label" String="City"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" String="City"/>
+                                    <PropertyValue Property="ValueListProperty" String="City"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Supplier/Country">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="CollectionPath" String="Suppliers"/>
+                        <PropertyValue Property="Label" String="Country"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" String="Country"/>
+                                    <PropertyValue Property="ValueListProperty" String="Country"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Supplier/City">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="CollectionPath" String="Suppliers"/>
+                        <PropertyValue Property="Label" String="City"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" String="City"/>
+                                    <PropertyValue Property="ValueListProperty" String="City"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Product">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product ID"/>
+                            <PropertyValue Property="Value" PropertyPath="ProductID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Name"/>
+                            <PropertyValue Property="Value" PropertyPath="ProductName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supplier"/>
+                            <PropertyValue Property="Value" PropertyPath="SupplierID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Category"/>
+                            <PropertyValue Property="Value" PropertyPath="CategoryID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Quantity Per Unit"/>
+                            <PropertyValue Property="Value" PropertyPath="QuantityPerUnit"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Unit Price"/>
+                            <PropertyValue Property="Value" PropertyPath="UnitPrice"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Units In Stock"/>
+                            <PropertyValue Property="Value" PropertyPath="UnitsInStock"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Units On Order"/>
+                            <PropertyValue Property="Value" PropertyPath="UnitsOnOrder"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Reorder Level"/>
+                            <PropertyValue Property="Value" PropertyPath="ReorderLevel"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Discontinued"/>
+                            <PropertyValue Property="Value" PropertyPath="Discontinued"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Category">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Category ID"/>
+                            <PropertyValue Property="Value" PropertyPath="CategoryID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Category Name"/>
+                            <PropertyValue Property="Value" PropertyPath="CategoryName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Description"/>
+                            <PropertyValue Property="Value" PropertyPath="Description"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Supplier">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supplier ID"/>
+                            <PropertyValue Property="Value" PropertyPath="SupplierID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Company Name"/>
+                            <PropertyValue Property="Value" PropertyPath="CompanyName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Contact Name"/>
+                            <PropertyValue Property="Value" PropertyPath="ContactName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Contact Title"/>
+                            <PropertyValue Property="Value" PropertyPath="ContactTitle"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="City"/>
+                            <PropertyValue Property="Value" PropertyPath="City"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Country"/>
+                            <PropertyValue Property="Value" PropertyPath="Country"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="NorthwindModel.Customer">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Customer ID"/>
+                            <PropertyValue Property="Value" PropertyPath="CustomerID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Company Name"/>
+                            <PropertyValue Property="Value" PropertyPath="CompanyName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Contact Name"/>
+                            <PropertyValue Property="Value" PropertyPath="ContactName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Contact Title"/>
+                            <PropertyValue Property="Value" PropertyPath="ContactTitle"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="City"/>
+                            <PropertyValue Property="Value" PropertyPath="City"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Country"/>
+                            <PropertyValue Property="Value" PropertyPath="Country"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -34,19 +34,18 @@
 		</headerContent>
 		
 		<content>
-			<VBox class="sapUiSmallMargin">
-				<!-- Smart Filter Bar -->
-				<smartFilter:SmartFilterBar
-					id="smartFilterBar"
-					entitySet="{view>/selectedEntitySet}"
-					useToolbar="true"
-					showGoOnFB="true"
-					showRestoreOnFB="true"
-					showClearOnFB="true"
-					showFilterConfiguration="true"
-					persistencyKey="SmartFilterBarPersistency"
-					visible="{= !!${view>/selectedEntitySet}}">
-				</smartFilter:SmartFilterBar>
+			<VBox class="sapUiSmallMargin" visible="{= !!${view>/selectedEntitySet}}">
+			<!-- Smart Filter Bar -->
+			<smartFilter:SmartFilterBar
+				id="smartFilterBar"
+				entitySet="{view>/selectedEntitySet}"
+				useToolbar="true"
+				showGoOnFB="true"
+				showRestoreOnFB="true"
+				showClearOnFB="true"
+				showFilterConfiguration="true"
+				persistencyKey="SmartFilterBarPersistency">
+			</smartFilter:SmartFilterBar>
 				
 				<!-- Toolbar with CRUD buttons -->
 				<Toolbar visible="{= !!${view>/selectedEntitySet}}">
@@ -77,10 +76,10 @@
 					useTablePersonalisation="true"
 					showRowCount="true"
 					showFullScreenButton="true"
-					enableAutoBinding="true"
 					editable="true"
 					editTogglable="true"
 					enableExport="true"
+					beforeRebindTable=".onBeforeRebindTable"
 					visible="{= !!${view>/selectedEntitySet}}">
 					
 					<smartTable:layoutData>

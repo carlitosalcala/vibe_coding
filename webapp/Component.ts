@@ -46,10 +46,14 @@ export default class Component extends UIComponent {
 				const configModel = new JSONModel(config);
 				this.setModel(configModel, "config");
 
-				// Create OData V2 model using proxied URL
-				const oDataModel = new ODataModel("/OData/", {
+				// Create OData V2 model with local metadata
+				const oDataModel = new ODataModel({
+					serviceUrl: "/OData/",
+					metadataUrl: sap.ui.require.toUrl("mycompany/massinput/localService/metadata.xml"),
 					defaultBindingMode: "TwoWay",
-					useBatch: true
+					useBatch: false,
+					loadMetadataAsync: false,
+					skipMetadataValidation: true
 				});
 				this.setModel(oDataModel);
 			}).fail((error: unknown) => {

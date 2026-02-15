@@ -8,6 +8,7 @@ import { Select$ChangeEvent } from "sap/m/Select";
 import SmartTable from "sap/ui/comp/smarttable/SmartTable";
 import SmartFilterBar from "sap/ui/comp/smartfilterbar/SmartFilterBar";
 import Table from "sap/ui/table/Table";
+import Event from "sap/ui/base/Event";
 
 interface EntitySetConfig {
 	name: string;
@@ -23,6 +24,12 @@ interface ColumnConfig {
 	width: string;
 }
 
+interface RebindTableEventParams {
+	mColumnKeys: string[];
+	oSorter?: object;
+	oFilterParams?: object;
+}
+
 /**
  * @namespace mycompany.massinput.controller
  */
@@ -33,7 +40,7 @@ export default class Main extends BaseController {
 	public onInit(): void {
 		// Create view model for local state
 		const viewModel = new JSONModel({
-			selectedEntitySet: "",
+			selectedEntitySet: "Products",
 			selectedEntityConfig: null,
 			isEditMode: false
 		});
@@ -42,18 +49,41 @@ export default class Main extends BaseController {
 		// Wait for component initialization to complete
 		this.getOwnerComponent().attachEventOnce("modelContextChange", () => {
 			this._initializeEntitySetSelector();
+			// Auto-load data for default entity
+			this._onEntitySetSelected("Products");
 		});
 	}
 
 	/**
-	 * Initialize the entity set selector - starts with blank selection
+	 * Handle before rebind table event to set columns
+	 * @param event Rebind table event
+	 * @public
+	 */
+	public onBeforeRebindTable(event: Event): void {
+		const params = (event.getParameter as (name: string) => {
+			mColumnKeys: string[];
+			oSorter?: object;
+			oFilterParams?: object;
+		})("mParameters");
+		const configModel = this.getModel("config") as JSONModel;
+		const entitySets = configModel.getProperty("/entitySets") as EntitySetConfig[];
+		const entityConfig = entitySets.find((e) => e.name === this._selectedEntitySet);
+
+		if (entityConfig && entityConfig.columns && params) {
+			// Set column keys from configuration
+			params.mColumnKeys = entityConfig.columns.map((col) => col.name);
+		}
+	}
+
+	/**
+	 * Initialize the entity set selector - starts with default selection
 	 * @private
 	 */
 	private _initializeEntitySetSelector(): void {
-		// Start with blank selection - user must choose an entity set
+		// Start with Products as default selection
 		const select = this.byId("entitySetSelect") as Select;
 		if (select) {
-			select.setSelectedKey("");
+			select.setSelectedKey("Products");
 		}
 	}
 
@@ -112,22 +142,38 @@ export default class Main extends BaseController {
 		const smartFilterBar = this.byId("smartFilterBar") as SmartFilterBar;
 		const table = this.byId("table") as Table;
 
-		if (smartTable && this._selectedEntitySet) {
-			// Check if SmartTable is initialized
-			if ((smartTable as any)._bFullyInitialized) {
-				smartTable.rebindTable(true);
-			}
-		}
-
 		if (smartFilterBar) {
-			// Clear filters by reinitializing
 			smartFilterBar.fireClear();
 		}
 
-		// Clear table selection
 		if (table) {
 			table.clearSelection();
 		}
+
+		if (smartTable) {
+			if ((smartTable as any)._bFullyInitialized) {
+				this._triggerSearchAndBind(smartTable, smartFilterBar);
+			} else {
+				smartTable.attachEventOnce("initialised", () => {
+					setTimeout(() => {
+						this._triggerSearchAndBind(smartTable, smartFilterBar);
+					}, 200);
+				});
+			}
+		}
+	}
+
+	/**
+	 * Trigger search and bind table data
+	 * @param smartTable SmartTable instance
+	 * @param smartFilterBar SmartFilterBar instance
+	 * @private
+	 */
+	private _triggerSearchAndBind(smartTable: SmartTable, smartFilterBar: SmartFilterBar | null): void {
+		if (smartFilterBar) {
+			smartFilterBar.fireSearch();
+		}
+		smartTable.rebindTable(true);
 	}
 
 	/**

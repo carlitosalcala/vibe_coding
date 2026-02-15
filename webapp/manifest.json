@@ -12,7 +12,7 @@
 		},
 		"dataSources": {
 			"mainService": {
-				"uri": "https://services.odata.org/V3/(S(a2pvtwm1045y3w3a23sqlakp))/OData/OData.svc/",
+				"uri": "/OData/",
 				"type": "OData",
 				"settings": {
 					"odataVersion": "2.0",
